@@ -62,7 +62,14 @@ def handle_special_case(args):
     if len(args) > 1:
         return False
 
-    command = args[0].lower()
+    # --history / -H must be checked against the raw token before .lower()
+    # because -H and -h are different flags and .lower() would collapse them.
+    raw = args[0]
+    if raw == "--history" or raw == "-H":
+        command_history.print_history()
+        return True
+
+    command = raw.lower()
 
     if command == "--setup" or command == "-s":
         setup()

@@ -99,3 +99,36 @@ class CommandHistory:
             return None
 
         show_options(commands)
+
+    def print_history(self) -> None:
+        """Print the last 10 history entries as a numbered list and return.
+
+        Each entry shows the original natural-language query followed by
+        every command that was generated for it.  Commands that were
+        flagged as dangerous include a warning with the explanation that
+        was returned by the LLM.
+
+        The method is intentionally side-effect-free beyond stdout: it
+        reads the history file, formats, prints, and exits.  It does
+        *not* launch any interactive prompt.
+        """
+        history_entries = self.get_history()
+
+        if not history_entries:
+            print("No command history yet.")
+            return
+
+        # keep only the 10 most-recent entries, most-recent first
+        recent = list(reversed(history_entries[-10:]))
+
+        print()
+        for index, entry in enumerate(recent, start=1):
+            print(f"{index}.  {entry.query}")
+
+            for cmd in entry.response.commands:
+                line = f"     \u2022 {cmd.command}  \u2014  {cmd.short_explanation}"
+                if cmd.is_dangerous and cmd.dangerous_explanation:
+                    line += f"  \u26a0  {cmd.dangerous_explanation}"
+                print(line)
+
+            print()  # blank line between entries

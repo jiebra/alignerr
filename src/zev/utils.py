@@ -55,6 +55,7 @@ Zev is a simple CLI tool to help you remember terminal commands.
 Usage:
 zev "<query>"               Describe what you want to do
 zev --help, -h            Show this help message
+zev --history, -H         Show the last 10 generated commands and their queries
 zev --recent, -r          Show recently run commands and results
 zev --setup, -s           Run setup again
 zev --version, -v         Show version information
